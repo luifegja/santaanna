@@ -1,0 +1,107 @@
+/* ==========================================================================
+   Santa Anna Importadora · Direção A · Rota
+   Design tokens. Fontes: Sora (títulos) + Inter (texto), via Google Fonts.
+   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+   ========================================================================== */
+
+:root {
+  /* ---- Cor: marca ---- */
+  --sa-ocean: #0B5FA5;        /* primária · branco sobre ela: 6.57:1 (AA) */
+  --sa-ocean-700: #084A82;    /* hover da primária · 9.08:1 com branco */
+  --sa-ocean-100: #D8E7F5;    /* fundo de seleção, tags */
+  --sa-navy: #0A2342;         /* texto e fundos escuros · 15.77:1 com branco */
+  --sa-navy-800: #0F2E55;     /* superfícies sobre navy */
+  --sa-steel: #8A96A3;        /* decorativo e texto sobre navy (5.23:1) */
+  --sa-steel-600: #5E6B79;    /* texto secundário sobre branco (5.45:1) */
+  --sa-steel-200: #C9D2DC;    /* bordas */
+  --sa-ice: #EEF3F8;          /* fundo de seção */
+  --sa-ice-200: #E1E9F2;
+  --sa-white: #FFFFFF;
+  --sa-orange: #F26A21;       /* contêiner: só CTA e acento · navy sobre ele: 5.15:1 */
+  --sa-orange-600: #C4500F;   /* laranja para texto sobre branco: 4.67:1 */
+  --sa-whatsapp: #1F7A4D;     /* botão WhatsApp · branco sobre ele: 5.32:1 */
+
+  /* ---- Cor: papéis semânticos ---- */
+  --color-bg: var(--sa-white);
+  --color-bg-alt: var(--sa-ice);
+  --color-bg-inverse: var(--sa-navy);
+  --color-text: var(--sa-navy);
+  --color-text-muted: var(--sa-steel-600);
+  --color-text-inverse: var(--sa-white);
+  --color-text-inverse-muted: #A9B6C4;
+  --color-link: var(--sa-ocean);
+  --color-border: var(--sa-steel-200);
+  --color-border-strong: var(--sa-steel);
+  --color-accent: var(--sa-orange);
+  --color-focus: var(--sa-orange);
+
+  /* ---- Tipografia ---- */
+  --font-display: "Sora", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+
+  /* escala fluida (mobile → desktop) */
+  --fs-display: clamp(2.5rem, 1.6rem + 3.9vw, 4.75rem);  /* 40 → 76 */
+  --fs-h1: clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem);      /* 34 → 56 */
+  --fs-h2: clamp(1.75rem, 1.35rem + 1.7vw, 2.75rem);     /* 28 → 44 */
+  --fs-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);     /* 20 → 26 */
+  --fs-h4: 1.125rem;                                      /* 18 */
+  --fs-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);   /* 17 → 20 */
+  --fs-body: 1rem;                                        /* 16 */
+  --fs-small: 0.875rem;                                   /* 14 */
+  --fs-label: 0.75rem;                                    /* 12, caixa alta */
+
+  --lh-tight: 1.05;
+  --lh-heading: 1.15;
+  --lh-body: 1.6;
+  --tracking-display: -0.035em;
+  --tracking-heading: -0.02em;
+  --tracking-label: 0.14em;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* ---- Espaçamento (base 4) ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+  --section-y: clamp(4.5rem, 3rem + 6vw, 8.5rem);
+  --gutter: clamp(1.25rem, 0.5rem + 3vw, 3rem);
+  --container: 1240px;
+
+  /* ---- Raios ---- */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  /* ---- Sombras (frias, baixas) ---- */
+  --shadow-1: 0 1px 2px rgba(10, 35, 66, 0.06), 0 1px 1px rgba(10, 35, 66, 0.04);
+  --shadow-2: 0 10px 30px -12px rgba(10, 35, 66, 0.18), 0 2px 6px rgba(10, 35, 66, 0.05);
+  --shadow-3: 0 30px 60px -24px rgba(10, 35, 66, 0.35);
+  --ring: 0 0 0 3px var(--sa-white), 0 0 0 5px var(--color-focus);
+
+  /* ---- Movimento ---- */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 160ms;
+  --dur-base: 280ms;
+  --dur-slow: 700ms;
+
+  /* ---- Motivo "rota": linha tracejada com pontos de parada ---- */
+  --route-dash: 6px;
+  --route-gap: 7px;
+  --route-node: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; }
+}

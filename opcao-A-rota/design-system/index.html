@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design system · Santa Anna · Direção A · Rota</title>
+  <link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="../site/styles.css">
+  <style>
+    body { background: #fff; }
+    .ds-cover { background: var(--sa-navy); color: #fff; position: relative; overflow: hidden; padding: var(--space-8) 0 var(--space-9); }
+    .ds-cover::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(to right, rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.06) 1px, transparent 1px); background-size: 88px 88px; mask-image: linear-gradient(100deg, transparent 20%, #000 80%); -webkit-mask-image: linear-gradient(100deg, transparent 20%, #000 80%); }
+    .ds-cover .container { position: relative; }
+    .ds-cover-top { display: flex; justify-content: space-between; align-items: center; gap: var(--space-5); flex-wrap: wrap; margin-bottom: var(--space-9); }
+    .ds-cover-top img { height: 52px; width: auto; }
+    .ds-cover-top span { font-size: var(--fs-label); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--sa-steel); font-weight: 600; }
+    .ds-cover h1 { font-size: var(--fs-display); line-height: var(--lh-tight); letter-spacing: var(--tracking-display); max-width: 14ch; }
+    .ds-cover h1 em { font-style: normal; color: var(--sa-orange); }
+    .ds-cover p { color: var(--color-text-inverse-muted); font-size: var(--fs-lead); max-width: 40em; margin-top: var(--space-5); }
+    .ds-route { display: flex; align-items: center; gap: var(--space-3); margin-top: var(--space-7); color: #fff; font-family: var(--font-display); font-weight: 600; flex-wrap: wrap; }
+    .ds-route .node { background: var(--sa-navy); }
+    .ds-route .dash { flex: 1; min-width: 40px; height: 2px; background-image: linear-gradient(to right, var(--sa-steel) 50%, transparent 50%); background-size: 10px 2px; }
+
+    .ds-nav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--sa-ice-200); }
+    .ds-nav ul { display: flex; gap: var(--space-5); overflow-x: auto; padding: var(--space-4) 0; }
+    .ds-nav a { text-decoration: none; color: var(--sa-navy); font-weight: 500; font-size: .9rem; white-space: nowrap; }
+    .ds-nav a span { color: var(--sa-orange-600); font-variant-numeric: tabular-nums; margin-right: 4px; }
+
+    .ds-sec { padding: var(--space-9) 0; border-bottom: 1px solid var(--sa-ice-200); }
+    .ds-sec-head { display: grid; gap: var(--space-3); margin-bottom: var(--space-7); }
+    .ds-sec-head .num { font: 600 var(--fs-label)/1 var(--font-body); letter-spacing: var(--tracking-label); color: var(--sa-orange-600); }
+    .ds-sec-head p { color: var(--color-text-muted); max-width: 44em; margin: 0; }
+    @media (min-width: 900px) { .ds-sec-head { grid-template-columns: 1fr 1.3fr; align-items: end; column-gap: var(--space-8); } .ds-sec-head .num { grid-column: 1 / -1; } }
+
+    .tile { border-radius: var(--radius-md); border: 1px solid var(--sa-ice-200); display: grid; place-items: center; padding: var(--space-7); position: relative; min-height: 220px; }
+    .tile small { position: absolute; left: 16px; bottom: 12px; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: var(--sa-steel-600); }
+    .tile.dark { background: var(--sa-navy); border-color: var(--sa-navy); } .tile.dark small { color: var(--sa-steel); }
+    .tile.ocean { background: var(--sa-ocean); border-color: var(--sa-ocean); } .tile.ocean small { color: #CFE2F5; }
+    .tile.ice { background: var(--sa-ice); }
+    .logo-grid { display: grid; gap: var(--space-4); }
+    @media (min-width: 900px) { .logo-grid { grid-template-columns: repeat(3, 1fr); } }
+    .tile.photo { background: url(../../assets/hero-porto.jpg) 60% 50% / cover; border: 0; overflow: hidden; } .tile.photo::before { content: ""; position: absolute; inset: 0; background: rgba(10,35,66,.35); } .tile.photo img { position: relative; } .tile.photo small { color: #fff; }
+    .logo-main { grid-column: 1 / -1; min-height: 340px; background-image: linear-gradient(to right, rgba(11,95,165,.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(11,95,165,.05) 1px, transparent 1px); background-size: 44px 44px; }
+    .logo-main img { width: min(560px, 90%); }
+    .clear { position: relative; padding: 28px; outline: 1.5px dashed rgba(242,106,33,.55); outline-offset: 0; }
+    .tile img.h { width: min(300px, 85%); }
+    .fav-row { display: flex; align-items: end; gap: var(--space-5); }
+    .fav-row figure { display: grid; justify-items: center; gap: 8px; font-size: .72rem; color: var(--sa-steel-600); font-variant-numeric: tabular-nums; }
+
+    .swatches { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+    .sw { border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--sa-ice-200); background: #fff; }
+    .sw-chip { height: 140px; padding: var(--space-4); display: flex; flex-direction: column; justify-content: space-between; }
+    .sw-chip b { font-family: var(--font-display); font-size: 1.15rem; }
+    .sw-chip .aa { align-self: flex-start; font: 600 .7rem/1 var(--font-body); padding: .35rem .5rem; border-radius: var(--radius-xs); background: rgba(255,255,255,.18); letter-spacing: .04em; }
+    .sw-body { padding: var(--space-4); font-size: .85rem; color: var(--color-text-muted); }
+    .sw-body code { font: 600 .85rem var(--font-body); color: var(--sa-navy); display: block; margin-bottom: 4px; }
+    .sw-body ul { margin-top: 8px; display: grid; gap: 4px; }
+    .sw-body li { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
+    .pass { color: #1F7A4D; font-weight: 600; } .warn { color: var(--sa-orange-600); font-weight: 600; }
+    .ratio { display: flex; height: 18px; border-radius: var(--radius-pill); overflow: hidden; margin-top: var(--space-5); }
+    .ratio i { display: block; }
+    .ratio-legend { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: .8rem; color: var(--color-text-muted); margin-top: 8px; }
+
+    .type-specimen { display: grid; gap: var(--space-5); }
+    @media (min-width: 900px) { .type-specimen { grid-template-columns: 1fr 1fr; } }
+    .spec-card { border: 1px solid var(--sa-ice-200); border-radius: var(--radius-md); padding: var(--space-6); }
+    .spec-card .big { font-family: var(--font-display); font-weight: 700; font-size: clamp(3.5rem, 2.5rem + 4vw, 6rem); line-height: .95; white-space: nowrap; letter-spacing: -0.05em; color: var(--sa-ocean); }
+    .spec-card.inter .big { font-family: var(--font-body); font-weight: 500; letter-spacing: -0.04em; color: var(--sa-navy); }
+    .spec-card .meta { display: flex; justify-content: space-between; margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--sa-ice-200); font-size: .85rem; color: var(--color-text-muted); }
+    .spec-card .meta b { color: var(--sa-navy); font-family: var(--font-display); }
+    .scale { margin-top: var(--space-6); border-top: 1px solid var(--sa-ice-200); }
+    .scale-row { display: grid; grid-template-columns: 120px 1fr; gap: var(--space-5); align-items: baseline; padding: var(--space-4) 0; border-bottom: 1px solid var(--sa-ice-200); }
+    .scale-row .k { font-size: .78rem; color: var(--sa-steel-600); font-variant-numeric: tabular-nums; line-height: 1.4; }
+    .scale-row .k b { display: block; color: var(--sa-navy); font-weight: 600; }
+    @media (max-width: 600px) { .scale-row { grid-template-columns: 1fr; gap: 4px; } }
+
+    .comp-grid { display: grid; gap: var(--space-5); }
+    @media (min-width: 900px) { .comp-grid { grid-template-columns: 1fr 1fr; } }
+    .panel { border: 1px solid var(--sa-ice-200); border-radius: var(--radius-md); padding: var(--space-6); }
+    .panel.dark { background: var(--sa-navy); border-color: var(--sa-navy); color: #fff; }
+    .panel h3 { font-size: var(--fs-label); font-family: var(--font-body); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--sa-steel-600); font-weight: 600; margin-bottom: var(--space-5); }
+    .panel.dark h3 { color: var(--sa-steel); }
+    .row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+    .row + .row { margin-top: var(--space-4); }
+    .panel .note { font-size: .82rem; color: var(--color-text-muted); margin-top: var(--space-4); margin-bottom: 0; }
+    .panel.dark .note { color: var(--sa-steel); }
+    .tag.solid { background: var(--sa-ocean); color: #fff; box-shadow: none; }
+    .tag.ocean { background: var(--sa-ocean-100); color: var(--sa-ocean-700); box-shadow: none; }
+    .tag.new { background: var(--sa-orange); color: var(--sa-navy); box-shadow: none; } .tag.new::before { background: var(--sa-navy); }
+    .ds-cards { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .ds-cards .product-img { aspect-ratio: 4/3; }
+    .ds-form { display: grid; gap: var(--space-4); }
+    .ds-form .err input { border-color: var(--sa-orange-600); }
+    .ds-form .hint { font-size: .8rem; color: var(--sa-orange-600); font-weight: 500; }
+
+    .motif { display: grid; gap: var(--space-5); }
+    @media (min-width: 900px) { .motif { grid-template-columns: 1.4fr 1fr; } }
+    .motif-demo { background: var(--sa-ice); border-radius: var(--radius-md); padding: var(--space-7) var(--space-6); position: relative; overflow: hidden; }
+    .motif-demo svg { width: 100%; height: auto; display: block; }
+    .motif-list { display: grid; gap: var(--space-4); align-content: start; }
+    .motif-list li { display: grid; grid-template-columns: 28px 1fr; gap: var(--space-3); color: var(--color-text-muted); font-size: .95rem; }
+    .motif-list b { color: var(--sa-navy); font-family: var(--font-display); font-weight: 600; display: block; }
+
+    .dd { display: grid; gap: var(--space-5); }
+    @media (min-width: 900px) { .dd { grid-template-columns: 1fr 1fr; } }
+    .dd-col { border-radius: var(--radius-md); padding: var(--space-6); }
+    .dd-col.do { background: #EAF5EF; } .dd-col.dont { background: #FDF0E8; }
+    .dd-col h3 { font-size: 1.25rem; margin-bottom: var(--space-4); display: flex; align-items: center; gap: .6rem; }
+    .dd-col h3 i { width: 26px; height: 26px; border-radius: 50%; display: grid; place-content: center; font-style: normal; font-size: .9rem; color: #fff; }
+    .dd-col.do h3 i { background: #1F7A4D; } .dd-col.dont h3 i { background: var(--sa-orange-600); }
+    .dd-col li { padding: .7rem 0; border-top: 1px solid rgba(10,35,66,.08); font-size: .95rem; }
+    .dd-col li:first-child { border-top: 0; }
+    .ds-foot { background: var(--sa-navy); color: var(--color-text-inverse-muted); padding: var(--space-6) 0; font-size: .85rem; }
+    .ds-foot .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-3); }
+  </style>
+</head>
+<body>
+
+<header class="ds-cover">
+  <div class="container">
+    <div class="ds-cover-top">
+      <img src="../logo/logo-mono-branco.svg" alt="Santa Anna Importadora">
+      <span>Proposta de marca · Direção A</span>
+    </div>
+    <h1>Rota: do mundo <em>ao nosso estoque.</em></h1>
+    <p>Evolução do logo atual. Os três arcos (mar, ar e terra) foram mantidos e redesenhados com um wordmark novo em Sora. A linguagem é corporativa e próxima: azul-oceano, muito branco, fotos reais de logística e um único acento laranja-contêiner para o que pede ação.</p>
+    <div class="ds-route" aria-hidden="true">
+      <span class="node"></span><span>Logo</span><span class="dash"></span>
+      <span class="node"></span><span>Cor</span><span class="dash"></span>
+      <span class="node"></span><span>Tipo</span><span class="dash"></span>
+      <span class="node"></span><span>Componentes</span><span class="dash"></span>
+      <span class="node"></span><span>Uso</span>
+    </div>
+  </div>
+</header>
+
+<nav class="ds-nav" aria-label="Seções">
+  <div class="container">
+    <ul>
+      <li><a href="#logo"><span>01</span>Logo</a></li>
+      <li><a href="#cor"><span>02</span>Paleta</a></li>
+      <li><a href="#tipo"><span>03</span>Tipografia</a></li>
+      <li><a href="#componentes"><span>04</span>Componentes</a></li>
+      <li><a href="#motivo"><span>05</span>Motivo rota</a></li>
+      <li><a href="#uso"><span>06</span>Dos and don'ts</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <!-- 01 LOGO -->
+  <section class="ds-sec" id="logo">
+    <div class="container">
+      <div class="ds-sec-head">
+        <span class="num">01 · LOGO</span>
+        <h2 class="h2">O mesmo gesto, desenhado com precisão.</h2>
+        <p>Símbolo original preservado, limpo e alinhado. O wordmark foi refeito em Sora Bold, com "IMPORTADORA" em Sora Medium espaçada até a largura exata do nome. Área de proteção mínima: a altura do "S" em volta de toda a assinatura.</p>
+      </div>
+      <div class="logo-grid">
+        <div class="tile logo-main"><div class="clear"><img src="../logo/logo-horizontal.svg" alt="Logo horizontal Santa Anna Importadora"></div><small>logo-horizontal.svg · área de proteção</small></div>
+        <div class="tile dark"><img class="h" src="../logo/logo-mono-branco.svg" alt="Logo monocromático branco"><small>logo-mono-branco.svg</small></div>
+        <div class="tile ocean"><img class="h" src="../logo/logo-mono-branco.svg" alt="Logo branco sobre azul-oceano"><small>Sobre azul-oceano</small></div>
+        <div class="tile ice"><img src="../logo/logo-simbolo.svg" alt="Símbolo Santa Anna" style="width:150px"><small>logo-simbolo.svg</small></div>
+        <div class="tile">
+          <div class="fav-row">
+            <figure><img src="../logo/favicon.svg" alt="Favicon 64 px" width="64" height="64"><figcaption>64</figcaption></figure>
+            <figure><img src="../logo/favicon.svg" alt="Favicon 32 px" width="32" height="32"><figcaption>32</figcaption></figure>
+            <figure><img src="../logo/favicon.svg" alt="Favicon 16 px" width="16" height="16"><figcaption>16</figcaption></figure>
+            <figure><img src="../logo/logo-simbolo.svg" alt="Símbolo 32 px" width="32" height="32"><figcaption>símbolo 32</figcaption></figure>
+          </div>
+          <small>favicon.svg · a rota sai do quadro</small>
+        </div>
+        <div class="tile"><img class="h" src="../logo/logo-mono-navy.svg" alt="Logo monocromático navy"><small>logo-mono-navy.svg · 1 cor</small></div>
+        <div class="tile photo"><img class="h" src="../logo/logo-mono-branco.svg" alt="Logo branco sobre fotografia do porto"><small>Sobre foto · com véu navy 35%</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 COR -->
+  <section class="ds-sec" id="cor">
+    <div class="container">
+      <div class="ds-sec-head">
+        <span class="num">02 · PALETA</span>
+        <h2 class="h2">Azul que conduz. Laranja que chama.</h2>
+        <p>Proporção de uso aproximada: branco e gelo dominam, azul-oceano e navy estruturam, cinza aço organiza e o laranja-contêiner aparece só em CTA e marcadores. Contraste medido pela fórmula WCAG 2.1.</p>
+      </div>
+      <div class="swatches">
+        <article class="sw"><div class="sw-chip" style="background:#0B5FA5;color:#fff"><b>Azul-oceano</b><span class="aa">Branco 6.57 · AA</span></div>
+          <div class="sw-body"><code>#0B5FA5 · --sa-ocean</code>Primária. Links, títulos de destaque, blocos.<ul><li>Branco sobre <span class="pass">6.57 AA</span></li><li>Sobre gelo <span class="pass">5.89 AA</span></li></ul></div></article>
+        <article class="sw"><div class="sw-chip" style="background:#0A2342;color:#fff"><b>Navy</b><span class="aa">Branco 15.77 · AAA</span></div>
+          <div class="sw-body"><code>#0A2342 · --sa-navy</code>Texto principal e fundos escuros.<ul><li>Sobre branco <span class="pass">15.77 AAA</span></li><li>Sobre gelo <span class="pass">14.12 AAA</span></li></ul></div></article>
+        <article class="sw"><div class="sw-chip" style="background:#8A96A3;color:#0A2342"><b>Cinza aço</b><span class="aa" style="background:rgba(10,35,66,.12)">Navy 5.23 · AA</span></div>
+          <div class="sw-body"><code>#8A96A3 · --sa-steel</code>Linhas, rotas, texto sobre navy.<ul><li>Sobre navy <span class="pass">5.23 AA</span></li><li>Sobre branco <span class="warn">3.01 só decorativo</span></li></ul></div></article>
+        <article class="sw"><div class="sw-chip" style="background:#5E6B79;color:#fff"><b>Aço 600</b><span class="aa">Branco 5.45 · AA</span></div>
+          <div class="sw-body"><code>#5E6B79 · --sa-steel-600</code>Texto secundário sobre fundo claro.<ul><li>Sobre branco <span class="pass">5.45 AA</span></li><li>Sobre gelo <span class="pass">4.88 AA</span></li></ul></div></article>
+        <article class="sw"><div class="sw-chip" style="background:#EEF3F8;color:#0A2342"><b>Gelo</b><span class="aa" style="background:rgba(10,35,66,.08)">Navy 14.12 · AAA</span></div>
+          <div class="sw-body"><code>#EEF3F8 · --sa-ice</code>Fundo de seção alternada.<ul><li>Navy sobre <span class="pass">14.12 AAA</span></li><li>Oceano sobre <span class="pass">5.89 AA</span></li></ul></div></article>
+        <article class="sw"><div class="sw-chip" style="background:#F26A21;color:#0A2342"><b>Laranja-contêiner</b><span class="aa" style="background:rgba(10,35,66,.12)">Navy 5.15 · AA</span></div>
+          <div class="sw-body"><code>#F26A21 · --sa-orange</code>Só CTA e acento. Texto do botão em navy.<ul><li>Navy sobre <span class="pass">5.15 AA</span></li><li>Branco sobre <span class="warn">3.06 evitar</span></li></ul></div></article>
+        <article class="sw"><div class="sw-chip" style="background:#C4500F;color:#fff"><b>Laranja 600</b><span class="aa">Branco 4.67 · AA</span></div>
+          <div class="sw-body"><code>#C4500F · --sa-orange-600</code>Laranja quando ele precisa ser texto.<ul><li>Sobre branco <span class="pass">4.67 AA</span></li></ul></div></article>
+        <article class="sw"><div class="sw-chip" style="background:#1F7A4D;color:#fff"><b>WhatsApp</b><span class="aa">Branco 5.32 · AA</span></div>
+          <div class="sw-body"><code>#1F7A4D · --sa-whatsapp</code>Só nos botões de WhatsApp.<ul><li>Branco sobre <span class="pass">5.32 AA</span></li></ul></div></article>
+      </div>
+      <div class="ratio" aria-hidden="true">
+        <i style="flex:38;background:#fff;border:1px solid var(--sa-ice-200)"></i><i style="flex:20;background:#EEF3F8"></i><i style="flex:18;background:#0A2342"></i><i style="flex:14;background:#0B5FA5"></i><i style="flex:6;background:#8A96A3"></i><i style="flex:4;background:#F26A21"></i>
+      </div>
+      <div class="ratio-legend" style="flex-wrap:nowrap"><span style="flex:38">Branco 38%</span><span style="flex:20">Gelo 20%</span><span style="flex:18">Navy 18%</span><span style="flex:14">Oceano 14%</span><span style="flex:6">Aço</span><span style="flex:4">Lar.</span></div>
+    </div>
+  </section>
+
+  <!-- 03 TIPO -->
+  <section class="ds-sec" id="tipo">
+    <div class="container">
+      <div class="ds-sec-head">
+        <span class="num">03 · TIPOGRAFIA</span>
+        <h2 class="h2">Sora para dizer. Inter para explicar.</h2>
+        <p>Sora tem o desenho geométrico e aberto que conversa com os arcos do símbolo. Inter cuida de textos longos, fichas técnicas e formulários, com números tabulares. As duas são Google Fonts.</p>
+      </div>
+      <div class="type-specimen">
+        <div class="spec-card"><div class="big">Aa 1000W</div><div class="meta"><b>Sora</b><span>500 · 600 · 700 · títulos, números de destaque</span></div></div>
+        <div class="spec-card inter"><div class="big">Aa 48V</div><div class="meta"><b>Inter</b><span>400 · 500 · 600 · texto, rótulos, ficha</span></div></div>
+      </div>
+      <div class="scale">
+        <div class="scale-row"><div class="k"><b>Display</b>Sora 700 · 40→76 px · -3.5%</div><div class="display" style="font-size:clamp(2.25rem,1.6rem + 3vw,4.25rem)">Conectando o Brasil.</div></div>
+        <div class="scale-row"><div class="k"><b>H1</b>Sora 700 · 34→56 px</div><div class="h1">Vamos falar de atacado?</div></div>
+        <div class="scale-row"><div class="k"><b>H2</b>Sora 700 · 28→44 px</div><div class="h2">Mesmo papel, lote após lote.</div></div>
+        <div class="scale-row"><div class="k"><b>H3</b>Sora 600 · 20→26 px</div><div class="h3">Ficha antes do pedido.</div></div>
+        <div class="scale-row"><div class="k"><b>Lead</b>Inter 400 · 17→20 px</div><p class="lead" style="margin:0">Você sabe o que está comprando, de onde vem e como chega.</p></div>
+        <div class="scale-row"><div class="k"><b>Corpo</b>Inter 400 · 16 px · 1.6</div><p style="margin:0;max-width:40em">Importamos de fabricantes de diferentes países para o nosso estoque e vendemos no atacado com informação clara: gramatura, formato, especificação.</p></div>
+        <div class="scale-row"><div class="k"><b>Rótulo</b>Inter 600 · 12 px · +14% · caixa alta</div><p class="eyebrow" style="margin:0"><span class="node"></span>Linha 01 · Papéis JoJo</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 COMPONENTES -->
+  <section class="ds-sec" id="componentes">
+    <div class="container">
+      <div class="ds-sec-head">
+        <span class="num">04 · COMPONENTES</span>
+        <h2 class="h2">Peças que se repetem no site.</h2>
+        <p>Todos os componentes abaixo usam as mesmas classes do site. Botões com no mínimo 48 px de altura, foco visível em anel laranja.</p>
+      </div>
+
+      <div class="comp-grid">
+        <div class="panel">
+          <h3>Botões</h3>
+          <div class="row">
+            <a class="btn btn-primary" href="#componentes">Comprar no atacado <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-secondary" href="#componentes">Ver produtos</a>
+            <a class="btn btn-wa" href="#componentes"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg>Falar no WhatsApp</a>
+          </div>
+          <div class="row">
+            <a class="btn btn-primary btn-lg" href="#componentes">Primário grande</a>
+            <a class="btn btn-wa btn-sm" href="#componentes"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg>Header</a>
+            <a class="btn btn-secondary" href="#componentes" style="box-shadow:var(--ring)">Foco</a>
+          </div>
+          <p class="note">Primário laranja só para a ação principal da seção. WhatsApp sempre verde, sempre com o ícone.</p>
+        </div>
+        <div class="panel dark">
+          <h3>Selos e tags</h3>
+          <div class="row">
+            <span class="tag">Linha 01</span>
+            <span class="tag solid">Itajaí/SC</span>
+            <span class="tag ocean">Desde 2022</span>
+            <span class="tag new">Linha nova</span>
+          </div>
+          <div class="row">
+            <ul class="chips"><li>230 g/m²</li><li>5R</li><li>A4</li><li>48V 15.6Ah</li></ul>
+          </div>
+          <div class="row" style="margin-top:var(--space-5)">
+            <span class="coord" style="position:static;border:1px solid rgba(255,255,255,.25)">26°54′ S · 48°39′ W</span>
+          </div>
+          <p class="note">Tags identificam linha e fato. Chips carregam especificação técnica, nunca adjetivo.</p>
+        </div>
+      </div>
+
+      <div class="ds-cards" style="margin-top:var(--space-5)">
+        <div class="cat-card">
+          <a href="#componentes">
+            <figure class="cat-img"><img src="../../assets/hero-editorial.jpg" alt="Caneca, copo térmico e papéis fotográficos"></figure>
+            <span class="tag">Linha 02</span>
+            <h3>Sublimação e personalização</h3>
+            <p>Canecas, garrafas e copos prontos para receber a arte do seu cliente.</p>
+            <span class="link-arrow">Pedir catálogo <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span>
+          </a>
+        </div>
+        <div class="cat-card">
+          <a href="#componentes">
+            <figure class="cat-img"><img src="../../assets/v9max-lifestyle.jpg" alt="V9 MAX na orla" class="crop-bike"></figure>
+            <span class="tag">Linha 04</span>
+            <h3>Mobilidade elétrica</h3>
+            <p>V9 MAX: bike elétrica de 1000W para lojas de bike e mobilidade.</p>
+            <span class="link-arrow">Ver ficha técnica <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span>
+          </a>
+        </div>
+        <article class="product-card">
+          <div class="product-img"><img src="../../assets/jojo-superglossy.jpg" alt="Papel JoJo Super Glossy"></div>
+          <div class="product-body"><h3>Super Glossy</h3><p>Brilho alto para foto.</p><ul class="chips"><li>160 g/m²</li><li>A4</li></ul></div>
+        </article>
+        <article class="product-card">
+          <div class="product-img"><img src="../../assets/jojo-waterproof.jpg" alt="Papel JoJo Waterproof"></div>
+          <div class="product-body"><h3>Waterproof Glossy</h3><p>Resiste à umidade.</p><ul class="chips"><li>115 g/m²</li><li>A4</li></ul></div>
+        </article>
+      </div>
+
+      <div class="comp-grid" style="margin-top:var(--space-5)">
+        <div class="panel dark">
+          <h3>Bloco de ficha técnica</h3>
+          <div class="spec" style="background:var(--sa-navy-800)">
+            <p class="spec-title">Ficha técnica <span>V9 MAX</span></p>
+            <dl class="spec-list">
+              <div><dt>Potência</dt><dd>1000W</dd></div>
+              <div><dt>Velocidade máxima</dt><dd>32 km/h</dd></div>
+              <div><dt>Autonomia</dt><dd>até 50 km</dd></div>
+              <div><dt>Bateria</dt><dd>Lítio 48V 15.6Ah</dd></div>
+              <div><dt>Freios</dt><dd>Duplo hidráulico</dd></div>
+              <div><dt>Pneus</dt><dd>20 × 4"</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Campos de formulário</h3>
+          <div class="ds-form">
+            <div class="field"><label for="d1">Nome</label><input id="d1" type="text" placeholder="Como podemos te chamar?"></div>
+            <div class="field"><label for="d2">Cidade/UF (foco)</label><input id="d2" type="text" value="Itajaí/SC" style="border-color:var(--sa-ocean);box-shadow:0 0 0 4px rgba(11,95,165,.15)"></div>
+            <div class="field err"><label for="d3">Empresa (erro)</label><input id="d3" type="text" aria-invalid="true"><span class="hint">Preencha para a gente saber com quem fala.</span></div>
+            <fieldset class="field"><legend>Interesse</legend>
+              <div class="checks">
+                <label class="check"><input type="checkbox" checked><span>Papéis fotográficos</span></label>
+                <label class="check"><input type="checkbox"><span>Mobilidade elétrica</span></label>
+              </div>
+            </fieldset>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 MOTIVO -->
+  <section class="ds-sec" id="motivo">
+    <div class="container">
+      <div class="ds-sec-head">
+        <span class="num">05 · MOTIVO ROTA</span>
+        <h2 class="h2">Uma linha tracejada e pontos de parada.</h2>
+        <p>O elemento gráfico próprio da direção. Organiza listas, etapas e provas como paradas de uma rota: sempre a rota da Santa Anna (curadoria, importação, estoque), nunca a do cliente. Funciona em qualquer fundo e não depende de foto.</p>
+      </div>
+      <div class="motif">
+        <div class="motif-demo">
+          <svg viewBox="0 0 640 220" role="img" aria-label="Exemplo do motivo rota: curadoria, Itajaí/SC, estoque próprio">
+            <defs><pattern id="g" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" fill="none" stroke="rgba(11,95,165,.08)"/></pattern></defs>
+            <rect width="640" height="220" fill="url(#g)"/>
+            <path d="M60 160 C 180 160, 200 60, 320 60 S 450 150, 560 120" fill="none" stroke="#8A96A3" stroke-width="2.5" stroke-dasharray="7 7"/>
+            <g font-family="Sora, sans-serif" font-weight="600" font-size="15" fill="#0A2342">
+              <circle cx="60" cy="160" r="8" fill="#fff" stroke="#F26A21" stroke-width="3"/><text x="60" y="196" text-anchor="middle">Curadoria</text>
+              <circle cx="320" cy="60" r="8" fill="#fff" stroke="#F26A21" stroke-width="3"/><text x="320" y="36" text-anchor="middle">Itajaí/SC</text>
+              <circle cx="560" cy="120" r="10" fill="#F26A21"/><text x="560" y="156" text-anchor="middle" fill="#0B5FA5">Estoque próprio</text>
+            </g>
+          </svg>
+        </div>
+        <ul class="motif-list">
+          <li><span class="node" style="margin-top:6px"></span><div><b>Ponto de parada</b>Anel laranja de 10 px com halo. Marca rótulos, etapas e fatos.</div></li>
+          <li><span style="display:block;width:24px;height:2px;margin-top:12px;background-image:linear-gradient(to right,#8A96A3 50%,transparent 50%);background-size:8px 2px"></span><div><b>Trecho</b>Tracejado aço 6/7 px. Liga paradas, nunca é decorativo solto.</div></li>
+          <li><span style="width:24px;height:24px;margin-top:2px;background-image:linear-gradient(to right,rgba(11,95,165,.25) 1px,transparent 1px),linear-gradient(to bottom,rgba(11,95,165,.25) 1px,transparent 1px);background-size:8px 8px"></span><div><b>Carta náutica</b>Grade fina de 88 px no hero e no contato, sempre com máscara em degradê.</div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 DOS AND DON'TS -->
+  <section class="ds-sec" id="uso">
+    <div class="container">
+      <div class="ds-sec-head">
+        <span class="num">06 · USO</span>
+        <h2 class="h2">Dos and don'ts.</h2>
+        <p>Regras curtas para manter a marca clara em site, redes e material de venda.</p>
+      </div>
+      <div class="dd">
+        <div class="dd-col do">
+          <h3><i>✓</i>Faça</h3>
+          <ul>
+            <li>Use fotos reais de logística, produto e ambiente.</li>
+            <li>Mostre especificação: g/m², formato, W, km, Ah.</li>
+            <li>Laranja só no botão principal e nos pontos de parada.</li>
+            <li>Escreva frases curtas, com premissa que dá para conferir.</li>
+            <li>Respeite a área de proteção do logo e o fundo limpo.</li>
+          </ul>
+        </div>
+        <div class="dd-col dont">
+          <h3><i>✕</i>Evite</h3>
+          <ul>
+            <li>Distorcer, girar ou recolorir os arcos do símbolo.</li>
+            <li>Texto branco sobre laranja (contraste 3.06).</li>
+            <li>Superlativos sem prova ("o melhor do Brasil").</li>
+            <li>Números que ainda não foram confirmados pela empresa.</li>
+            <li>Legendar fotos do escritório como "nossa sede".</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ds-foot">
+  <div class="container"><span>Santa Anna Importadora · Direção A · Rota · design system v1</span><span>Sora + Inter · Google Fonts</span></div>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.57.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29Z"/></symbol>
+</svg>
+</body>
+</html>
